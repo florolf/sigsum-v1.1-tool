@@ -1,0 +1,27 @@
+[project]
+name = "sigsum-v1.1-tool"
+description = "Tools for migrating to Sigsum v1.1"
+license = "Apache-2.0"
+readme = "README.md"
+authors = [
+    { name = "Florian Larysch", email = "fl@n621.de" }
+]
+dynamic = ["version"]
+requires-python = ">=3.11"
+dependencies = [
+ "requests>=2.32.4",
+ "tlog-scales==0.0.5",
+]
+
+[project.scripts]
+"sigsum-v1.1" = "sigsum_v1_1.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/sigsum_v1_1/__about__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sigsum_v1_1"]
